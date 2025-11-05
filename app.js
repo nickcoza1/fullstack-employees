@@ -1,5 +1,14 @@
 import express from "express";
-const app = express();
-export default app;
+import employeesRouter from "./employees.js";
 
-// TODO: this file!
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("Welcome to the Fullstack Employees API.");
+});
+
+app.use("/employees", employeesRouter);
+
+export default app;
